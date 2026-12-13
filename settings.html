@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>settings · nexus</title><link rel="stylesheet" href="/css/nexus.css"><script src="/js/app.js"></script><script src="/js/fx.js" defer></script></head>
+<body><main class="wrap settings-page">
+<h1 class="title">settings</h1>
+<div class="settings-layout">
+<section class="panel settings-section"><h2>appearance</h2>
+<label class="field">theme<select data-k="theme" data-d="ember"><option value="ember">ember</option><option value="graphite">graphite</option><option value="ocean">ocean</option><option value="light">light</option></select></label>
+<label class="field">effects<select data-k="fx" data-d="on"><option value="on">on</option><option value="off">off</option></select></label>
+<label class="field">reduce motion<select data-k="motion" data-d="off"><option value="off">off</option><option value="on">on</option></select></label>
+</section>
+<section class="panel settings-section"><h2>tab cloak</h2>
+<label class="field">preset<select data-k="cloak" data-d="none"><option value="none">none</option><option value="google">google</option><option value="docs">google docs</option><option value="clever">clever</option><option value="iready">i-ready</option><option value="classroom">google classroom</option></select></label>
+<label class="field">custom icon url<input data-k="iconUrl" type="url" placeholder="optional: https://example.com/icon.png"></label>
+<label class="field">cloak browser pages<select data-k="cloakProxy" data-d="on"><option value="on">on</option><option value="off">off</option></select></label>
+</section>
+<section class="panel settings-section"><h2>search</h2>
+<label class="field">search engine<select data-k="engine" data-d="duckduckgo"><option value="duckduckgo">duckduckgo</option><option value="google">google</option><option value="bing">bing</option></select></label>
+<label class="field">open searches in<select data-k="proxyMode" data-d="proxy"><option value="proxy">proxy</option><option value="tab">new tab</option></select></label>
+</section>
+<section class="panel settings-section"><h2>privacy</h2>
+<label class="field">clear recents button<button id="clearRecent" class="ghost" type="button">clear now</button></label>
+<label class="field">visitor counter<select data-k="visitorVisible" data-d="on"><option value="on">show</option><option value="off">hide</option></select></label>
+</section>
+</div>
+<div class="settings-actions"><button class="ghost" id="reset">reset all settings</button></div>
+<p id="saved" class="note" role="status"></p></main>
+<script src="/js/settings.js"></script></body></html>

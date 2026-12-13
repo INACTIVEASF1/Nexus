@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nexus</title><link rel="stylesheet" href="/css/nexus.css"><script src="/js/app.js"></script><script src="/js/fx.js" defer></script><script src="/uv/uv.bundle.js"></script><script src="/uv/uv.config.js"></script></head>
+<body class="play">
+<div class="tools"><a class="btn ghost" href="/arcade">back</a><button class="ghost" id="reload">restart</button><button class="ghost" id="full">fullscreen</button><a class="btn ghost" id="out" target="_blank" rel="noopener">new tab</a><span id="name"></span></div>
+<iframe id="f" title="game" allow="fullscreen; gamepad; autoplay; clipboard-write"></iframe>
+<script>
+const p = new URLSearchParams(location.search), g = p.get('g') || '', f = document.getElementById('f');
+const isLocal = /^\/Games\/[\w\-.\/#%+() ']+$/.test(g) && !g.includes('..');
+let web = false;
+try { web = p.get('web') === '1' && /^https?:\/\//.test(g) && new URL(g).protocol.startsWith('http'); } catch {}
+if (!isLocal && !web) {
+  location.replace('/arcade');
+} else {
+  if (!Nexus.get('tabTitle', '')) document.title = (p.get('n') || 'game') + ' · nexus';
+  const launch = async () => {
+    let source = g;
+    if (web) {
+      if (!navigator.serviceWorker) throw new Error('service workers unavailable');
+      const registration = await navigator.serviceWorker.register('/uv-sw.js', { scope: __uv$config.prefix });
+      const worker = registration.active || registration.waiting || registration.installing;
+      if (!worker) throw new Error('proxy worker unavailable');
+      if (worker.state !== 'activated') {
+        await new Promise((resolve, reject) => {
+          worker.addEventListener('statechange', () => {
+            if (worker.state === 'activated') resolve();
+            if (worker.state === 'redundant') reject(new Error('proxy worker failed'));
+          });
+        });
+      }
+      source = __uv$config.prefix + __uv$config.encodeUrl(g);
+    }
+    f.src = source;
+  };
+  launch().catch(() => { f.src = 'data:text/html,<title>Game unavailable</title><p style="font-family:system-ui;padding:2rem">This game could not be opened.</p>'; });
+  try {
+    const recent = JSON.parse(Nexus.get('recent', '[]')).filter((x) => x.path !== g);
+    recent.unshift({ name: p.get('n') || 'game', path: g });
+    Nexus.set('recent', JSON.stringify(recent.slice(0, 4)));
+  } catch {}
+  document.getElementById('name').textContent = p.get('n') || '';
+  document.getElementById('out').href = web ? __uv$config.prefix + __uv$config.encodeUrl(g) : g;
+  document.getElementById('reload').onclick = () => { f.src = 'about:blank'; setTimeout(launch, 50); };
+  document.getElementById('full').onclick = () => f.requestFullscreen && f.requestFullscreen();
+}
+</script></body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>nexus</title><link rel="stylesheet" href="/css/nexus.css"><script src="/js/app.js"></script><script src="/js/fx.js" defer></script></head>
+<body><main class="home"><p id="clock"></p>
+<h1 class="logo">nexus</h1>
+<p id="phrase"></p>
+
+<div class="apps">
+<button class="app" data-u="https://google.com"><i><img src="https://www.google.com/s2/favicons?domain=google.com&sz=64" alt=""></i>Google</button>
+<button class="app" data-u="https://youtube.com"><i><img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt=""></i>YouTube</button>
+<button class="app" data-u="https://discord.com"><i><img src="https://www.google.com/s2/favicons?domain=discord.com&sz=64" alt=""></i>Discord</button>
+<button class="app" data-u="https://www.reddit.com"><i><img src="https://www.google.com/s2/favicons?domain=reddit.com&sz=64" alt=""></i>Reddit</button>
+<button class="app" data-u="https://www.instagram.com"><i><img src="https://www.google.com/s2/favicons?domain=instagram.com&sz=64" alt=""></i>Instagram</button>
+<button class="app" data-u="https://open.spotify.com"><i><img src="https://www.google.com/s2/favicons?domain=spotify.com&sz=64" alt=""></i>Spotify</button>
+<button class="app" data-u="https://mail.google.com"><i><img src="https://www.google.com/s2/favicons?domain=gmail.com&sz=64" alt=""></i>Gmail</button>
+<button class="app" data-u="https://docs.google.com"><i><img src="https://www.google.com/s2/favicons?domain=docs.google.com&sz=64" alt=""></i>Docs</button>
+</div>
+<form id="go" class="box" autocomplete="off"><input id="q" type="text" placeholder="search anything..." aria-label="search or url" autofocus></form>
+<p><button class="ghost" id="blank">open in about:blank</button> <button class="ghost" id="surprise">random game</button></p>
+<p id="status" class="note" role="status"></p>
+<section id="recent-wrap" hidden><h2>recently played</h2><div id="recent"></div></section>
+<footer id="visitors" hidden></footer></main>
+<script src="/uv/uv.bundle.js"></script><script src="/uv/uv.config.js"></script><script src="/js/phrases.js"></script><script src="/js/home.js"></script>
+</body></html>
