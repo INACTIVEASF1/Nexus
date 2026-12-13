@@ -68,30 +68,6 @@ const tick = () => { clock.textContent = new Date().toLocaleTimeString([], { hou
 tick();
 setInterval(tick, 1000);
 
-document.getElementById('surprise').onclick = () => {
-  fetch('/data/games.json').then((r) => r.json()).then((g) => {
-    const x = g[Math.floor(Math.random() * g.length)];
-    location.href = `/play?g=${encodeURIComponent(x.path)}&n=${encodeURIComponent(x.name)}`;
-  }).catch(() => { st.textContent = 'game list failed to load'; });
-};
-
-try {
-  const recent = JSON.parse(Nexus.get('recent', '[]'));
-  if (Array.isArray(recent) && recent.length) {
-    fetch('/data/games.json').then((r) => r.json()).then((games) => {
-      const catalog = new Map(games.map((game) => [game.path, game]));
-      const resolved = recent.map((item) => catalog.get(item.path) || item).filter((item, index, list) =>
-        list.findIndex((candidate) => candidate.path === item.path) === index
-      ).slice(0, 4);
-      document.getElementById('recent').innerHTML = resolved.map((item) => Nexus.tile(item)).join('');
-      document.getElementById('recent-wrap').hidden = false;
-    }).catch(() => {
-      document.getElementById('recent').innerHTML = recent.slice(0, 4).map((item) => Nexus.tile(item)).join('');
-      document.getElementById('recent-wrap').hidden = false;
-    });
-  }
-} catch {}
-
 // click the phrase for another one
 const phrase = document.getElementById('phrase');
 phrase.onclick = () => {

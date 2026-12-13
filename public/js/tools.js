@@ -38,7 +38,6 @@ document.getElementById('proxy').onsubmit = (e) => {
 document.getElementById('reload').onclick = () => location.reload();
 document.getElementById('print').onclick = () => print();
 document.getElementById('fullscreen').onclick = () => document.documentElement.requestFullscreen?.();
-for (const id of ['clearRecent']) document.getElementById(id).onclick = () => { Nexus.set('recent', '[]'); msg('recent games cleared'); };
 document.getElementById('clearAll').onclick = () => {
   try { Object.keys(localStorage).filter((k) => k.startsWith('nexus.')).forEach((k) => localStorage.removeItem(k)); } catch {}
   location.reload();

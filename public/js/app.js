@@ -17,16 +17,6 @@
     doc: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2" fill="#4a86f7"/><path d="M11 12h10M11 17h10M11 22h6" stroke="#fff" stroke-width="2"/></svg>',
     tab: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3" fill="#9aa0b4"/></svg>'
   };
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const tile = (x) => {
-    const thumb = x.thumbnail
-      ? `<img class="tile-thumb" src="${esc(x.thumbnail)}" alt="" loading="lazy" onerror="this.remove()">`
-      : '';
-    const playPath = /^https?:\/\//.test(x.path)
-      ? `/play?g=${encodeURIComponent(x.path)}&n=${encodeURIComponent(x.name)}&web=1`
-      : `/play?g=${encodeURIComponent(x.path)}&n=${encodeURIComponent(x.name)}`;
-    return `<a class="tile" href="${playPath}">${thumb}<span class="tile-name">${esc(x.name)}</span></a>`;
-  };
   function applyCloak() {
     const title = get('tabTitle', 'nexus');
     document.title = title || 'nexus';
@@ -37,12 +27,12 @@
     if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.append(l); }
     l.href = href;
   }
-  window.Nexus = { get, set, applyCloak, tile };
+  window.Nexus = { get, set, applyCloak };
   applyCloak();
   document.addEventListener('DOMContentLoaded', () => {
-    if (document.body.classList.contains('play') || document.querySelector('.bar')) return;
+    if (document.querySelector('.bar')) return;
     const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-    const nav = [['/arcade', 'games', 'M6 8h12a4 4 0 0 1 4 4v3a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-3a4 4 0 0 1 4-4zM7 11v3M5.500 12.500h3M16 12h.01'], ['/tools', 'tools', 'M4 20l9-9M13 11a4 4 0 0 0 6-5l-3 3-3-3 3-3a4 4 0 0 0-5 6'], ['/settings', 'settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+    const nav = [['/tools', 'tools', 'M4 20l9-9M13 11a4 4 0 0 0 6-5l-3 3-3-3 3-3a4 4 0 0 0-5 6'], ['/settings', 'settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
     const p = location.pathname.replace(/\.html$/, '');
     document.body.insertAdjacentHTML('afterbegin',
       `<header class="bar"><a class="brand" href="/">${mark('currentColor')}nexus</a><nav aria-label="Main">${

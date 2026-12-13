@@ -5,8 +5,8 @@ const phrases = [
   'w nexus',
   'grassyass',
   'yo',
-  'moonlight unblocked games sucks',
+  'proxy at your own pace',
   'guess what',
   'chicken butt',
-  'steriotypical unblocked games site'
+  'your browser, your way'
 ];

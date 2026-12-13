@@ -24,10 +24,6 @@ document.querySelector('[data-k="cloak"]').addEventListener('change', (event) =>
 document.querySelector('[data-k="motion"]').addEventListener('change', (event) => {
   document.documentElement.dataset.motion = event.target.value;
 });
-document.getElementById('clearRecent').onclick = () => {
-  Nexus.set('recent', '[]');
-  saved.textContent = 'recent games cleared';
-};
 const applyTheme = () => {
   const theme = Nexus.get('theme', 'ember');
   document.documentElement.dataset.theme = theme;
