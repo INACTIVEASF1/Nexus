@@ -1,13 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>tools · nexus</title><link rel="stylesheet" href="/css/nexus.css"><script src="/js/app.js"></script><script src="/js/fx.js" defer></script><script src="/uv/uv.bundle.js"></script><script src="/uv/uv.config.js"></script></head>
 <body><main class="wrap tools-page">
 <h1 class="title">tools</h1>
+<p class="tools-intro">Handy little controls for your browsing session.</p>
 <div class="tool-grid">
-<section class="panel tool-card"><h2>quick cloak</h2><p>Open Nexus or a custom page in an isolated tab with your selected cloak.</p><div class="row"><button id="me">open nexus</button><button id="blankTab" class="ghost">about blank</button></div></section>
-<section class="panel tool-card"><h2>cloak a site</h2><form id="site" class="box" autocomplete="off"><input id="u" type="url" placeholder="https://example.com" aria-label="url"><button type="submit">open</button></form></section>
-<section class="panel tool-card"><h2>proxy launcher</h2><form id="proxy" class="box" autocomplete="off"><input id="pu" type="text" placeholder="search or enter a url" aria-label="proxy url"><button type="submit">launch</button></form></section>
-<section class="panel tool-card"><h2>page utilities</h2><div class="row"><button id="reload" class="ghost">reload</button><button id="print" class="ghost">print</button><button id="fullscreen" class="ghost">fullscreen</button></div></section>
-<section class="panel tool-card"><h2>session</h2><p>Reset saved preferences from this browser.</p><div class="row"><button id="clearAll" class="ghost">reset data</button></div></section>
-<section class="panel tool-card"><h2>tab info</h2><p id="tabInfo" class="tool-value">browser session</p></section>
+<section class="panel tool-card">
+<div class="tool-card-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h7v7M10 14 21 3"/><path d="M19 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h6"/></svg></span><span class="tool-kicker">quick launch</span></div>
+<h2>quick cloak</h2><p>Open Nexus or a custom page in a separate tab with your selected cloak.</p>
+<div class="row"><button id="me">open nexus</button><button id="blankTab" class="ghost">about blank</button></div>
+</section>
+<section class="panel tool-card">
+<div class="tool-card-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tool-kicker">private window</span></div>
+<h2>cloak a site</h2><p>Open a site through the proxy in a cloaked tab.</p>
+<form id="site" class="box" autocomplete="off"><input id="u" type="url" placeholder="https://example.com" aria-label="website address" required><button type="submit">open</button></form>
+</section>
+<section class="panel tool-card">
+<div class="tool-card-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M7 7V4h10v3m-11 0 1 13h10l1-13"/><path d="M10 11v5m4-5v5"/></svg></span><span class="tool-kicker">local to this browser</span></div>
+<h2>reset session data</h2><p>Remove Nexus preferences saved in this browser.</p>
+<div class="row"><button id="clearAll" class="ghost danger">reset data</button></div>
+</section>
+<section class="panel tool-card">
+<div class="tool-card-top"><span class="tool-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="tool-kicker">stored on this device</span></div>
+<h2>search history</h2><p>Clear recent searches saved in this browser.</p>
+<div class="row"><button id="clearHistory" class="ghost">clear history</button></div>
+</section>
 </div>
 <p id="msg" class="note" role="status"></p></main>
-<script src="/js/tools.js"></script></body></html>
+<script src="/js/proxy-setup.js"></script><script src="/js/tools.js"></script></body></html>
