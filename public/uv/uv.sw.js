@@ -51,7 +51,8 @@ class UVServiceWorker extends EventEmitter {
             this.headers.forward.push('content-type');
         };
     };
-    async fetch({ request }) {
+    async fetch(event) {
+        const { request } = event;
         if (!request.url.startsWith(location.origin + (this.config.prefix || '/service/'))) {
             return fetch(request);
         };
@@ -191,25 +192,51 @@ class UVServiceWorker extends EventEmitter {
                 statusText: responseCtx.statusText,
             });
 
-        } catch(err) {
-            return new Response(err.toString(), {
-                status: 500,
-            });
+        } catch {
+            if (request.destination === 'document' || request.destination === 'iframe') {
+                try {
+                    const fallback = await fetch('/proxy-404.html', { cache: 'no-store' });
+                    if (fallback.ok) {
+                        return new Response(await fallback.text(), {
+                            status: 404,
+                            headers: {
+                                'Content-Type': 'text/html; charset=utf-8',
+                                'Cache-Control': 'no-store',
+                            },
+                        });
+                    }
+                } catch {}
+                return new Response('404 - Nexus could not load this page.', {
+                    status: 404,
+                    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                });
+            }
+            return new Response('Nexus could not complete this proxy request.', { status: 502 });
         };
     };
     getBarerResponse(response) {
         const headers = {};
-        const raw = JSON.parse(response.headers.get('x-bare-headers'));
+        let raw = {};
+        try {
+            raw = JSON.parse(response.headers.get('x-bare-headers')) || {};
+        } catch {}
 
         for (const key in raw) {
             headers[key.toLowerCase()] = raw[key];
         };
 
+        const rawStatus = Number(response.headers.get('x-bare-status'));
+        if (!Number.isInteger(rawStatus) || rawStatus < 200 || rawStatus > 599) {
+            throw new Error('Proxy server returned an invalid response status.');
+        }
+        const status = rawStatus;
+        const statusText = response.headers.get('x-bare-status-text') || 'Bad Gateway';
+
         return {
             headers,
-            status: +response.headers.get('x-bare-status'),
-            statusText: response.headers.get('x-bare-status-text'),
-            body: !this.statusCode.empty.includes(+response.headers.get('x-bare-status')) ? response.body : null,
+            status,
+            statusText,
+            body: !this.statusCode.empty.includes(status) ? response.body : null,
         };
     };
     get address() {

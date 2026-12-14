@@ -5,8 +5,12 @@ const phrases = [
   'w nexus',
   'grassyass',
   'yo',
-  'proxy at your own pace',
   'guess what',
   'chicken butt',
-  'your browser, your way'
+  'jacob',
+  'MFC so tasty ngl',
+  'cooper is ASS',
+  'github',
+  'h',
+
 ];

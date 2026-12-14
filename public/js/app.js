@@ -1,11 +1,17 @@
 (() => {
   const get = (n, d) => { try { return localStorage.getItem('nexus.' + n) ?? d; } catch { return d; } };
   try {
-    const theme = get('theme', 'ember');
+    const savedTheme = get('theme', 'ember');
+    const theme = savedTheme === 'light' ? 'ember' : savedTheme;
     document.documentElement.dataset.theme = theme;
     document.documentElement.dataset.motion = get('motion', 'off');
   } catch {}
-  const set = (n, v) => { try { localStorage.setItem('nexus.' + n, v); } catch {} };
+  const set = (n, v) => {
+    try {
+      localStorage.setItem('nexus.' + n, v);
+      if (n === 'theme') window.dispatchEvent(new CustomEvent('nexus:settings-change', { detail: { key: n } }));
+    } catch {}
+  };
   const mark = (c) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="${c}" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="M8 9l16 7-11 8z" fill="none"/><circle cx="8" cy="9" r="4"/><circle cx="24" cy="16" r="4"/><circle cx="13" cy="24" r="4"/></svg>`;
   const icons = {
     nexus: mark('#ff8a3d'),
@@ -17,18 +23,39 @@
     doc: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="7" y="4" width="18" height="24" rx="2" fill="#4a86f7"/><path d="M11 12h10M11 17h10M11 22h6" stroke="#fff" stroke-width="2"/></svg>',
     tab: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3" fill="#9aa0b4"/></svg>'
   };
-  function applyCloak() {
+  function applyCloak(target = document) {
     const title = get('tabTitle', 'nexus');
-    document.title = title || 'nexus';
+    target.title = title || 'nexus';
     const kind = get('icon', 'nexus');
     const href = kind === 'custom' && get('iconUrl', '')
       ? get('iconUrl', '') : 'data:image/svg+xml,' + encodeURIComponent(icons[kind] || icons.nexus);
-    let l = document.querySelector('link[rel~=icon]');
-    if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.append(l); }
+    let l = target.querySelector('link[rel~=icon]');
+    if (!l) { l = target.createElement('link'); l.rel = 'icon'; target.head.append(l); }
     l.href = href;
   }
   window.Nexus = { get, set, applyCloak };
   applyCloak();
+  const applyBackground = () => {
+    if (!document.body) {
+      document.addEventListener('DOMContentLoaded', applyBackground, { once: true });
+      return;
+    }
+    let bg = document.getElementById('custom-bg');
+    if (!bg) {
+      bg = document.createElement('div');
+      bg.id = 'custom-bg';
+      bg.setAttribute('aria-hidden', 'true');
+      document.body.prepend(bg);
+    }
+    const url = get('backgroundUrl', '').trim();
+    const opacity = Number(get('backgroundOpacity', '20')) / 100;
+    const blur = Number(get('backgroundBlur', '0'));
+    bg.style.backgroundImage = url ? `url("${url.replace(/["\\]/g, '\\$&')}")` : 'none';
+    bg.style.opacity = url ? String(opacity) : '0';
+    bg.style.filter = `blur(${blur}px)`;
+  };
+  Nexus.applyBackground = applyBackground;
+  applyBackground();
   document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('.bar')) return;
     const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
