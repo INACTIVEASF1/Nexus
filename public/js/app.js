@@ -59,7 +59,12 @@
   document.addEventListener('DOMContentLoaded', () => {
     if (document.querySelector('.bar')) return;
     const ico = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-    const nav = [['/tools', 'tools', 'M4 20l9-9M13 11a4 4 0 0 0 6-5l-3 3-3-3 3-3a4 4 0 0 0-5 6'], ['/settings', 'settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']];
+    const nav = [
+      ['/tools', 'tools', 'M4 20l9-9M13 11a4 4 0 0 0 6-5l-3 3-3-3 3-3a4 4 0 0 0-5 6'],
+      ['/bookmarks', 'bookmarks', 'M6 4h12v17l-6-4-6 4z'],
+      ['/games', 'games', 'M6 9h12a4 4 0 0 1 3.8 5l-1 3a2 2 0 0 1-3.3.8L15 15H9l-2.5 2.8a2 2 0 0 1-3.3-.8l-1-3A4 4 0 0 1 6 9zM8 11v4m-2-2h4m6-1h.01M18 14h.01'],
+      ['/settings', 'settings', 'M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4']
+    ];
     const p = location.pathname.replace(/\.html$/, '');
     document.body.insertAdjacentHTML('afterbegin',
       `<header class="bar"><a class="brand" href="/">${mark('currentColor')}nexus</a><nav aria-label="Main">${

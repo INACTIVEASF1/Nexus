@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>games · nexus</title>
+<link rel="stylesheet" href="/css/nexus.css">
+<script src="/js/app.js"></script>
+<script src="/js/fx.js" defer></script>
+</head>
+<body>
+<main class="wrap games-page">
+  <h1 class="title">games</h1>
+  <section id="gameCatalog" aria-label="Game catalogue">
+    <label class="game-search">
+      <span class="sr-only">Search games</span>
+      <input id="gameSearch" type="text" placeholder="Search games">
+    </label>
+    <p id="gamesStatus" class="note library-status" role="status" aria-live="polite"></p>
+    <div id="gameGrid" class="library-grid game-grid"></div>
+  </section>
+  <section id="gamePlayer" class="game-player" aria-label="Game player" hidden>
+    <div class="game-player-toolbar">
+      <button id="leaveGame" class="ghost" type="button">back to games</button>
+      <h2 id="activeGameTitle">game</h2>
+      <div class="game-player-actions">
+        <button id="reloadGame" class="ghost" type="button" aria-label="Reload game">reload</button>
+        <button id="fullscreenGame" type="button">fullscreen</button>
+      </div>
+    </div>
+    <p id="playerStatus" class="note game-player-status" role="status" aria-live="polite"></p>
+    <div class="game-frame-shell">
+      <iframe
+        id="gameFrame"
+        title="Selected game"
+        sandbox="allow-scripts allow-forms allow-pointer-lock allow-modals"
+        allow="fullscreen; autoplay; gamepad"
+      ></iframe>
+    </div>
+  </section>
+</main>
+<script src="/js/games.js"></script>
+</body>
+</html>

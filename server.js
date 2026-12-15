@@ -19,6 +19,7 @@ app.post('/api/visitors', (req, res) => {
   res.json({ count: visitors });
 });
 
+app.get(['/games', '/games/'], (req, res) => res.sendFile(path.join(root, 'games.html')));
 app.use(express.static(root, { extensions: ['html'] }));
 app.use((req, res) => res.status(404).sendFile(path.join(root, '404.html')));
 

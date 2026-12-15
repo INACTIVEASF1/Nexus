@@ -173,7 +173,7 @@ class UVServiceWorker extends EventEmitter {
                             );
                             responseCtx.body = responseCtx.body.replace(
                                 /<\/head>/i,
-                                '<script src="/js/proxy-ui.js"><\/script><\/head>'
+                                '<script src="/js/bookmark-store.js"><\/script><script src="/js/proxy-ui.js"><\/script><\/head>'
                             );
                         };
                 };
